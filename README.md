@@ -1,11 +1,16 @@
-# Projeto de avaliacao  GRT
+# Desafio GRT
 
-### Pontos relevantes
-- Soft delete sem fazer o tracking (busca e atualizacao) foi utilizado pensando em evitar chamadas SQL
-- Adicionado encapsulamento na entity para demostrar boas praticas, mas como e uma melhoria de uma api existente, pode ser considerado exagero.
-- Criacao de covered index para aumentar velocidade evitar operacao O(n) (scan da tabela toda no pior dos casos)
-- Data de modificacao e atualizacao foram adicionadas a entity como default null para evitar incompatibilidade com as entidades que antigas
-- Segundo o requisito apenas a mensagem pode ser edita, portanto o PUT nao permite atualizacao de outros campos
+### Pontos Relevantes
 
-### Pontos de melhorias (alinhar com negocio)
-- Paginacao no endpoint de listagem
+- Foi adicionado encapsulamento às entidades para demonstrar boas práticas. Entretanto, como se trata da evolução de uma API já existente, isso pode ser considerado exagero.
+
+- Criação de um covered index para aumentar a velocidade das consultas e evitar operações O(n) (varredura completa da tabela no pior cenário).
+
+- Os campos de data de criação e atualização foram adicionados às entidades com valor padrão null, garantindo compatibilidade com registros antigos.
+
+- De acordo com os requisitos, apenas a mensagem pode ser editada. Por esse motivo, a operação PUT permite atualização somente desse campo.
+
+
+### Pontos de Melhoria (alinharia com o negócio)
+
+- Implementar paginação no endpoint de listagem.

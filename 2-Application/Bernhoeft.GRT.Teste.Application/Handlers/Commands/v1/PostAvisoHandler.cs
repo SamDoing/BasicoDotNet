@@ -1,5 +1,7 @@
-﻿using Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Entities;
+﻿using System.Net;
+using Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Entities;
 using Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Interfaces.Repositories;
+using Bernhoeft.GRT.Core.Enums;
 using Bernhoeft.GRT.Core.Interfaces.Results;
 using Bernhoeft.GRT.Core.Models;
 using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
@@ -23,7 +25,7 @@ namespace Bernhoeft.GRT.Teste.Application.Handlers.Commands.v1
 
             await _avisoRepository.CriarAviso(entity, cancellationToken);
 
-            return OperationResult<PostAvisoResponse>.ReturnOk(entity);
+            return OperationResult<PostAvisoResponse>.Return(CustomHttpStatusCode.Created, entity);
         }
     }
 }

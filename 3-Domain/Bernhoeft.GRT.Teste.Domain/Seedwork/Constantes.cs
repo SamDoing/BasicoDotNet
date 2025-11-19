@@ -12,13 +12,13 @@ namespace Bernhoeft.GRT.Teste.Domain.Seedwork
         {
             public static class Erros
             {
-                public const string ID_INVALIDO = "Id invalido";
+                public const string ID_INVALIDO = "Id Inválido";
 
-                public const string TITULO_NAO_PERMITIDO = "Alteracao de titulo nao e permitida";
+                public const string TITULO_NAO_PERMITIDO = "Alteração de titulo não é permitida";
 
-                public readonly static string MENSAGEM_INVALIDA = $"Mensagem e obrigatoria e deve possuir o tamanho maximo de {Restricoes.MENSAGEM_TAMANHO_MAXIMO}";
+                public readonly static string MENSAGEM_INVALIDA = $"Mensagem é obrigatória e deve possuir o tamanho maximo de {Restricoes.MENSAGEM_TAMANHO_MAXIMO}";
 
-                public readonly static string TITULO_INVALIDO = $"O titulo e obrigatorio e deve possuir o tamanho maximo de {Restricoes.TITULO_TAMANHO_MAXIMO}";
+                public readonly static string TITULO_INVALIDO = $"Titulo é obrigatório e deve possuir o tamanho maximo de {Restricoes.TITULO_TAMANHO_MAXIMO}";
             }
 
             public static class Restricoes

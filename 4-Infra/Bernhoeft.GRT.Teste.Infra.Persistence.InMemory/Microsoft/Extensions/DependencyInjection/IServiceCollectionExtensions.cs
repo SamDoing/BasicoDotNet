@@ -23,6 +23,7 @@ namespace Microsoft.Extensions.DependencyInjection
                            {
                                dbSet.Add(new("Titulo 1", "Mensagem 1"));
                                dbSet.Add(new("Titulo 2", "Mensagem 2"));
+                               dbSet.Add(new("Titulo 3", "Mensagem 3"));
                                await context.SaveChangesAsync(cancellationToken);
                            }
                        });

@@ -10,11 +10,14 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Ma
         {
             builder.ToTable("Aviso", "dbo");
             builder.HasKey(x => x.Id);
+            builder.HasAlternateKey(x => new { x.Id, x.Ativo });
 
             builder.Property(x => x.Id).HasColumnName(@"id").HasColumnType("int").IsRequired().ValueGeneratedOnAdd();
             builder.Property(x => x.Ativo).HasColumnName(@"ativo").HasColumnType("bit").IsRequired();
             builder.Property(x => x.Titulo).HasColumnName(@"titulo").HasColumnType("varchar(50)").IsRequired().IsUnicode(false).HasMaxLength(50);
             builder.Property(x => x.Mensagem).HasColumnName(@"mensagem").HasColumnType("text(2147483647)").IsRequired().IsUnicode(false).HasMaxLength(2147483647);
+            builder.Property(x => x.DataCriacao).HasColumnName(@"data_criacao").HasColumnType("datetime2");
+            builder.Property(x => x.DataModificacao).HasColumnName(@"data_modificacao").HasColumnType("datetime2");
 
             InitializePartial(builder);
         }

@@ -36,5 +36,10 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
 
             return false;
         }
+
+        public Task SalvarModificacoesAsync(CancellationToken cancellationToken = default)
+        {
+            return Db.SaveChangesAsync(cancellationToken);
+        }
     }
 }

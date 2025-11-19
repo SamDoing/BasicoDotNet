@@ -29,7 +29,7 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GetAvisoResponse))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<object> GetAviso([FromRoute] GetAvisoRequest request, CancellationToken cancellationToken)
+        public async Task<object> GetAviso(GetAvisoRequest request, CancellationToken cancellationToken)
             => await Mediator.Send(request, cancellationToken);
 
         /// <summary>
@@ -58,7 +58,23 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<object> DesativarAviso([FromRoute] DeleteAvisoRequest request, CancellationToken cancellationToken)
+        public async Task<object> DeleteAviso(DeleteAvisoRequest request, CancellationToken cancellationToken)
+            => await Mediator.Send(request, cancellationToken);
+
+        /// <summary>
+        /// Atualiza mensagem de Aviso por ID.
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns>Aviso.</returns>
+        /// <response code="200">Sucesso.</response>
+        /// <response code="400">Dados Inválidos.</response>
+        /// <response code="404">Aviso Não Encontrado.</response>
+        [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> PutAviso(PutAvisoRequest request, CancellationToken cancellationToken)
             => await Mediator.Send(request, cancellationToken);
     }
 }

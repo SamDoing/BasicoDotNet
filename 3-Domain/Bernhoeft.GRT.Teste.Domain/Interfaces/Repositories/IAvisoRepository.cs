@@ -9,5 +9,6 @@ namespace Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Interfaces.Re
         Task<List<AvisoEntity>> ObterTodosAvisosAsync(TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default);
         Task<AvisoEntity> ObterAvisoPorIdAsync(int id, TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default);
         Task<bool> DesativarPorIdAsync(int id, CancellationToken cancellationToken = default);
+        public Task SalvarModificacoesAsync(CancellationToken cancellationToken = default);
     }
 }

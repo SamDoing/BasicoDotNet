@@ -10,7 +10,17 @@ namespace Bernhoeft.GRT.Teste.Domain.Seedwork
     {
         public static class ValidacoesRequisicao
         {
-            public const string ID_INVALIDO = "Id invalido";
+            public static class Erros
+            {
+                public const string ID_INVALIDO = "Id invalido";
+
+                public static string MENSAGEM_INVALIDA = $"Mensagem e obrigatoria e deve possuir o tamanho maximo de {Restricoes.MENSAGEM_TAMANHO_MAXIMO}";
+            }
+
+            public static class Restricoes
+            {
+                public const int MENSAGEM_TAMANHO_MAXIMO = 2147483647;
+            }
         }
     }
 }

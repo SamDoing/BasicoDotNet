@@ -28,9 +28,4 @@
     </Reference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Requests\Commands\v1\Validations\" />
-    <Folder Include="Requests\Queries\v1\Validations\" />
-  </ItemGroup>
-
 </Project>

@@ -8,7 +8,7 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Commom.v1.Validations
         public AvisoByIdRequestValidation()
         {
             RuleFor(static x => x.Id).GreaterThan(0)
-                .WithMessage(Constantes.ValidacoesRequisicao.ID_INVALIDO);
+                .WithMessage(Constantes.ValidacoesRequisicao.Erros.ID_INVALIDO);
         }
     }
 }

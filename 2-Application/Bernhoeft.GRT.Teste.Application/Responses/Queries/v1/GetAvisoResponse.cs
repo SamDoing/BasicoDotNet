@@ -1,20 +1,18 @@
 ﻿using Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Entities;
+using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
+using Bernhoeft.GRT.Teste.Application.Responses.Commom.v1;
 
 namespace Bernhoeft.GRT.Teste.Application.Responses.Queries.v1
 {
-    public class GetAvisoResponse
+    public class GetAvisoResponse : AvisoResponse
     {
-        public int Id { get; set; }
-        public bool Ativo { get; set; }
-        public string Titulo { get; set; }
-        public DateTime? DataDeCriacao { get; set; }
-        public DateTime? DataModificacao { get; set; }
-
-        public static implicit operator GetAvisoResponse(AvisoEntity entity) => new()
+        public static implicit operator GetAvisoResponse(AvisoEntity entity)
         {
-            Id = entity.Id,
-            Ativo = entity.Ativo,
-            Titulo = entity.Titulo
-        };
+            var result = new GetAvisoResponse();
+
+            result.FromEntity(entity);
+
+            return result;
+        }
     }
 }

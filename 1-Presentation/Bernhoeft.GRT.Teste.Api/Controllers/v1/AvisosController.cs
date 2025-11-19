@@ -1,5 +1,6 @@
 ﻿using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
 using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
+using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
 
 namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
@@ -50,7 +51,6 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         /// </summary>
         /// <param name="request"></param>
         /// <param name="cancellationToken"></param>
-        /// <returns>Aviso.</returns>
         /// <response code="204">Sucesso.</response>
         /// <response code="400">Dados Inválidos.</response>
         /// <response code="404">Aviso Não Encontrado.</response>
@@ -71,10 +71,24 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         /// <response code="400">Dados Inválidos.</response>
         /// <response code="404">Aviso Não Encontrado.</response>
         [HttpPut("{id}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(PutAvisoResponse))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<object> PutAviso(PutAvisoRequest request, CancellationToken cancellationToken)
+            => await Mediator.Send(request, cancellationToken);
+
+        /// <summary>
+        /// Atualiza mensagem de Aviso por ID.
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns>Aviso.</returns>
+        /// <response code="201">Sucesso.</response>
+        /// <response code="400">Dados Inválidos.</response>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(PostAvisoResponse))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<object> PostAviso(PostAvisoResponse request, CancellationToken cancellationToken)
             => await Mediator.Send(request, cancellationToken);
     }
 }

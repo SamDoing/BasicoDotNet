@@ -21,6 +21,10 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Commands.v1.Validations
                 .NotEmpty()
                 .MaximumLength(Constantes.ValidacoesRequisicao.Restricoes.MENSAGEM_TAMANHO_MAXIMO)
                 .WithMessage(Constantes.ValidacoesRequisicao.Erros.MENSAGEM_INVALIDA);
+
+            RuleFor(x => x.Titulo)
+                .Null()
+                .WithMessage(Constantes.ValidacoesRequisicao.Erros.TITULO_NAO_PERMITIDO);
         }
     }
 }

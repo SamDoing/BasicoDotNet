@@ -10,6 +10,9 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Queries.v1
     public class PutAvisoRequest : AvisoByIdRequestBase, IRequest<IOperationResult<PutAvisoResponse>>
     {
         [FromBody]
+        public string Titulo { get; set; }
+
+        [FromBody]
         public string Mensagem { get; set; }
     }
 }

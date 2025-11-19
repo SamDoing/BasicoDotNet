@@ -20,13 +20,13 @@ namespace Bernhoeft.GRT.Teste.Application.Handlers.Commands.v1
 
         public async Task<IOperationResult<PutAvisoResponse>> Handle(PutAvisoRequest request, CancellationToken cancellationToken)
         {
-            var entity = await _avisoRepository.ObterAvisoPorIdAsync(request.Id);
+            var entity = await _avisoRepository.ObterAvisoPorIdAsync(request.Id, cancellationToken: cancellationToken);
             if(entity is null)
                 return OperationResult<PutAvisoResponse>.ReturnNotFound();
 
             entity.ModificarMensagem(request.Mensagem);
 
-            await _avisoRepository.SalvarModificacoesAsync();
+            await _avisoRepository.SalvarModificacoesAsync(cancellationToken);
 
             return OperationResult<PutAvisoResponse>.ReturnOk(entity);
         }

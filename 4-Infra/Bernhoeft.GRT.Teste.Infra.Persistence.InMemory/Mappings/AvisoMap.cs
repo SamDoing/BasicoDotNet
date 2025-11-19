@@ -10,7 +10,7 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Ma
         {
             builder.ToTable("Aviso", "dbo");
             builder.HasKey(x => x.Id);
-            builder.HasAlternateKey(x => new { x.Id, x.Ativo });
+            builder.HasIndex(x => new { x.Id, x.Ativo });
 
             builder.Property(x => x.Id).HasColumnName(@"id").HasColumnType("int").IsRequired().ValueGeneratedOnAdd();
             builder.Property(x => x.Ativo).HasColumnName(@"ativo").HasColumnType("bit").IsRequired();

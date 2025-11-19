@@ -9,10 +9,8 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Queries.v1
 {
     public class PostAvisoRequest : IRequest<IOperationResult<PostAvisoResponse>>
     {
-        [FromBody]
         public string Titulo { get; set; }
 
-        [FromBody]
         public string Mensagem { get; set; }
     }
 }

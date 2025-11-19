@@ -1,4 +1,6 @@
-﻿using Bernhoeft.GRT.Core.Interfaces.Results;
+﻿using System.ComponentModel;
+using System.Text.Json.Serialization;
+using Bernhoeft.GRT.Core.Interfaces.Results;
 using Bernhoeft.GRT.Teste.Application.Requests.Commom.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
@@ -7,12 +9,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bernhoeft.GRT.Teste.Application.Requests.Queries.v1
 {
-    public class PutAvisoRequest : AvisoByIdRequestBase, IRequest<IOperationResult<PutAvisoResponse>>
+    public class PutAvisoRequest : IRequest<IOperationResult<PutAvisoResponse>>
     {
-        [FromBody]
+        [JsonIgnore]
+        public int Id { get; set; }
         public string Titulo { get; set; }
 
-        [FromBody]
         public string Mensagem { get; set; }
     }
 }

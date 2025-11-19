@@ -14,8 +14,6 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Commands.v1.Validations
     {
         public PutAvisoRequestValidation()
         {
-            Include(new AvisoByIdRequestValidation());
-
             RuleFor(x => x.Mensagem)
                 .NotNull()
                 .NotEmpty()

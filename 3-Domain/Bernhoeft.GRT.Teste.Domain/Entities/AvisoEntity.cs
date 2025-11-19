@@ -25,5 +25,9 @@
             DataModificacao = DateTime.UtcNow;
         }
 
+        public void Desativar()
+        {
+            Ativo = false;
+        }
     }
 }

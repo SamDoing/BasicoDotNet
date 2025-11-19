@@ -2,6 +2,7 @@
 using Bernhoeft.GRT.Core.Interfaces.Results;
 using Bernhoeft.GRT.Core.Models;
 using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
+using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,9 +18,13 @@ namespace Bernhoeft.GRT.Teste.Application.Handlers.Commands.v1
 
         public async Task<IOperationResultBase> Handle(DeleteAvisoRequest request, CancellationToken cancellationToken)
         {
-            var result = await _avisoRepository.DesativarPorIdAsync(request.Id, cancellationToken);
-            if (result is false)
+            var entity = await _avisoRepository.ObterAvisoPorIdAsync(request.Id, cancellationToken: cancellationToken);
+            if (entity is null)
                 return OperationResultBase.ReturnNotFound();
+
+            entity.Desativar();
+
+            await _avisoRepository.SalvarModificacoesAsync(cancellationToken);
 
             return OperationResultBase.ReturnNoContent();
         }

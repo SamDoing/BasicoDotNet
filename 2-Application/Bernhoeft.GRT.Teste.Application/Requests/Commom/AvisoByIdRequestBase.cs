@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bernhoeft.GRT.Teste.Application.Requests.Commom.v1
 {
-    public abstract class AvisoByIdRequestBase : IRequest<IOperationResultBase>
+    public abstract class AvisoByIdRequestBase
     {
-        [FromRoute]
+        [FromRoute(Name = "id")]
         public int Id { get; set; }
     }
 }

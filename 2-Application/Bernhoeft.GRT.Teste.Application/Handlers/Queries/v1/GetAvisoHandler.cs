@@ -19,7 +19,7 @@ namespace Bernhoeft.GRT.Teste.Application.Handlers.Queries.v1
 
         public async Task<IOperationResult<GetAvisoResponse>> Handle(GetAvisoRequest request, CancellationToken cancellationToken)
         {
-            var result = await _avisoRepository.ObterAvisoPorIdAsync(request.Id, TrackingBehavior.NoTracking, cancellationToken);
+            var result = await _avisoRepository.ObterAvisoPorIdAsync(request.Id , TrackingBehavior.NoTracking, cancellationToken);
             if (result is null)
                 return OperationResult<GetAvisoResponse>.ReturnNotFound();
 

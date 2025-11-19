@@ -27,16 +27,6 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
             return query.Where(x => x.Id == id && x.Ativo).FirstOrDefaultAsync(cancellationToken);
         }
 
-        public async Task<bool> DesativarPorIdAsync(int id, CancellationToken cancellationToken = default)
-        {
-            var result = await Set.Where(x => x.Id == id)
-                                  .ExecuteUpdateAsync(s => s.SetProperty(x => x.Ativo, false), cancellationToken);
-            if (result > 0)
-                return true;
-
-            return false;
-        }
-
         public Task CriarAviso(AvisoEntity entity, CancellationToken cancellationToken = default)
         {
             Set.Add(entity);

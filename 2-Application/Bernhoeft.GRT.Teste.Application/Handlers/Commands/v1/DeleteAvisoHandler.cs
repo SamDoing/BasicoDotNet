@@ -2,7 +2,6 @@
 using Bernhoeft.GRT.Core.Interfaces.Results;
 using Bernhoeft.GRT.Core.Models;
 using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
-using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 

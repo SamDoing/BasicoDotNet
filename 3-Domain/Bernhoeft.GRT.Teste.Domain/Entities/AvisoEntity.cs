@@ -9,9 +9,6 @@
         public DateTime? DataCriacao { get; private set; }
         public DateTime? DataModificacao { get; private set; }
 
-        //Para materializacao do EF
-        protected AvisoEntity() { }
-
         public AvisoEntity(string titulo, string mensagem)
         {
             Titulo = titulo;

@@ -31,9 +31,7 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = null)]
         public async Task<object> GetAviso(GetAvisoRequest request, CancellationToken cancellationToken)
-        {
-            return await Mediator.Send(request, cancellationToken);
-        }
+            => await Mediator.Send(request, cancellationToken);
 
         /// <summary>
         /// Retorna Todos os Avisos Cadastrados para Tela de Edição.

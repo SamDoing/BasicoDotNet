@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
+﻿using System.Net;
 using System.Text;
-using System.Threading.Tasks;
 using Bernhoeft.GRT.Teste.IntegrationTests.Seedwork;
 using FluentAssertions;
-using Microsoft.OpenApi.Any;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
 using Xunit;
 
 namespace Bernhoeft.GRT.Teste.IntegrationTests.AvisosControllerTests

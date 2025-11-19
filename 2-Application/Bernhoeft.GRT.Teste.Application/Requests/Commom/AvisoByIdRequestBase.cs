@@ -1,6 +1,4 @@
-﻿using Bernhoeft.GRT.Core.Interfaces.Results;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace Bernhoeft.GRT.Teste.Application.Requests.Commom.v1
 {
